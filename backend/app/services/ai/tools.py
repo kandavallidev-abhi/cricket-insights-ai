@@ -32,16 +32,40 @@ batting_opp_schema = BattingOpportunityQuery.model_json_schema()
 batting_opp_schema["additionalProperties"] = False
 batting_opp_schema["required"] = ["player_name", "match_count"]
 
+
 batting_opportunity_tool = {
     "type": "function",
     "name": "get_batting_opportunity",
     "description": (
-        "Analyze batting opportunities for the team. "
-        "Use this when the user asks how many times a player batted, "
-        "what batting positions they received, or who received the "
-        "most batting opportunities. "
-        "Opportunity is based on actual batting appearances and "
-        "batting position context, not performance alone."
+        "Analyze batting opportunities for players in the team. "
+
+        "Use this tool when the user asks about: "
+        "player batting appearances, total batting opportunities, "
+        "batting positions, opportunity distribution, or player rankings "
+        "based on batting opportunities. "
+
+        "A batting opportunity means an actual batting appearance "
+        "in an innings. Include both regular innings and Super Overs "
+        "in total opportunities. "
+
+        "The tool returns opportunity counts for players. "
+        "Use the returned data to answer ranking questions. "
+
+        "IMPORTANT RANKING INSTRUCTIONS: "
+        "'Most' or 'first-most' means the highest distinct opportunity count. "
+        "'Second-most' means the second-highest distinct opportunity count. "
+        "'Third-most' means the third-highest distinct opportunity count. "
+        "Rank by distinct numerical opportunity counts, not by player "
+        "position in the returned list. "
+
+        "If multiple players share the requested opportunity count, "
+        "include every tied player. Do not arbitrarily select one player. "
+
+        "Do not confuse the second player in the list with the "
+        "player having the second-highest opportunity count. "
+
+        "If the requested ranking level does not exist in the data, "
+        "explain that clearly instead of inventing a result."
     ),
     "parameters": batting_opp_schema,
     "strict": True
