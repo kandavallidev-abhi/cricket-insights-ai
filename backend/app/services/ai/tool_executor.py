@@ -5,6 +5,7 @@ from app.services.analytics.batting_analytics import get_batting_ranking
 from app.services.analytics.bowling_analytics import get_bowling_ranking
 from app.services.analytics.batting_opportunity_analysis import get_batting_opportunity_analysis
 from app.services.analytics.select_innings import select_innings
+from app.services.analytics.utilisation import calculate_utilization_scores
 
 
 def execute_batting_ranking(
@@ -74,6 +75,41 @@ def execute_batting_opportunities(
         query
     )
 
+def execute_batting_utilisation(
+    arguments: str,
+    matches,
+    our_team: str
+):
+    arguments_dict = json.loads(arguments)
+
+    query = BattingOpportunityQuery.model_validate(
+        arguments_dict
+    )
+
+    opportunity_query = BattingOpportunityQuery(
+        player_name=None,
+        match_count=query.match_count
+    )
+
+    opportunity_results = get_batting_opportunity_analysis(
+        matches,
+        our_team,
+        opportunity_query
+    )
+
+    utilisation_results = calculate_utilization_scores(
+        opportunity_results
+    )
+
+    if query.player_name:
+        utilisation_results = [
+            player
+            for player in utilisation_results
+            if player.player_name.casefold()
+            == query.player_name.casefold()
+        ]
+
+    return utilisation_results
 
 def execute_tool(
     tool_name: str,
@@ -98,6 +134,13 @@ def execute_tool(
 
     if tool_name == "get_batting_opportunity":
         return execute_batting_opportunities(
+            arguments,
+            matches,
+            our_team
+        )
+    
+    if tool_name == "get_batting_utilisation":
+        return execute_batting_utilisation(
             arguments,
             matches,
             our_team

@@ -70,3 +70,22 @@ batting_opportunity_tool = {
     "parameters": batting_opp_schema,
     "strict": True
 }
+
+batting_utilisation_schema = BattingOpportunityQuery.model_json_schema()
+batting_utilisation_schema["additionalProperties"] = False
+batting_utilisation_schema["required"] = ["player_name", "match_count"]
+
+batting_utilisation_tool = {
+    "type": "function",
+    "name": "get_batting_utilisation",
+    "description": (
+        "Analyze batting utilisation scores for team players. "
+        "Use this tool when users ask about effective batters, "
+        "utilisation rankings, or how well players use their batting opportunities. "
+        "Higher utilisation scores indicate better relative performance. "
+        "Use the returned scores for ranking. "
+        "Do not calculate utilisation scores yourself."
+    ),
+    "parameters": batting_utilisation_schema,
+    "strict": True
+}

@@ -8,11 +8,16 @@ def get_batting_opportunities(
 ) -> list[BattingOpportunityResult]:
 
     player_stats = {}
+    player_name_lookup = {}
 
     for match in matches:
 
         # Initialize every squad player
         for player in match.players:
+
+            normalized_name = player.player_name.casefold()
+            player_name_lookup[normalized_name] = player.player_name
+
             if player.player_name not in player_stats:
                 player_stats[player.player_name] = {
                     "opportunities": 0,
@@ -34,10 +39,14 @@ def get_batting_opportunities(
 
             for batting in inning.batting:
 
-                if batting.player_name not in player_stats:
-                    continue
+                normalized_name = batting.player_name.casefold()
 
-                stats = player_stats[batting.player_name]
+                matched_name = player_name_lookup.get(normalized_name)
+
+                if matched_name is None:
+                    continue
+                
+                stats = player_stats[matched_name]
 
                 stats["opportunities"] += 1
                 stats["runs"] += batting.runs
@@ -48,6 +57,7 @@ def get_batting_opportunities(
                     stats["regular_opportunities"] += 1
 
                     position = batting.batting_position
+                    position_weight = None
 
                     if position is not None:
                         stats["batting_positions"][position] = (
