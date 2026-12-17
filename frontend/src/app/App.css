@@ -1,0 +1,80 @@
+
+:root {
+  /* Brand colours */
+  --color-background: #0B1020;
+  --color-surface: #151D30;
+  --color-surface-secondary: #283957;
+
+  --color-primary: #A72B3A;
+  --color-primary-hover: #C13A4B;
+
+  /* Text */
+  --color-text-primary: #E9EDF4;
+  --color-text-secondary: #9BAAC0;
+
+  /* Borders and effects */
+  --color-border: rgba(155, 170, 192, 0.16);
+  --color-glass: rgba(21, 29, 48, 0.72);
+
+  /* Typography */
+  --font-family: Inter, system-ui, -apple-system, sans-serif;
+
+  /* Border radius */
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --header-height: 64px;
+}
+
+/* Box sizing */
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Document foundation */
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  line-height: 1.5;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Form elements */
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  display: block;
+}
